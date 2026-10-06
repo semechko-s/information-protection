@@ -23,7 +23,7 @@ long long power(long long a, long long b, long long m)
     return result;
 }
 
-// Обратное число
+// обратное число
 long long inverse(long long a, long long m)
 {
     for (long long x = 1; x < m; x++)
@@ -66,7 +66,7 @@ vector<unsigned char> hashFile(string name)
     );
 }
 
-// Получаем число из хеша
+//число из хеша
 long long getHash(vector<unsigned char> hash, long long q)
 {
     long long h = 0;
@@ -80,14 +80,14 @@ long long getHash(vector<unsigned char> hash, long long q)
     return h;
 }
 
-// Подписание
+// родпись
 void sign(string fileName, string signatureName)
 {
     long long p = 467;
     long long q = 233;
     long long a = 4;
 
-    // Секретный ключ
+    // секретный ключ
     long long x = 127;
 
     vector<unsigned char> hash = hashFile(fileName);
@@ -121,17 +121,17 @@ void sign(string fileName, string signatureName)
     cout << "Файл подписан\n";
 }
 
-// Проверка
+// проверка
 void verify(string fileName, string signatureName)
 {
     long long p = 467;
     long long q = 233;
     long long a = 4;
 
-    // Секретный ключ
+    // секретный ключ
     long long x = 127;
 
-    // Открытый ключ
+    // открытый ключ
     long long y = power(a, x, p);
 
     vector<unsigned char> hash = hashFile(fileName);
@@ -159,7 +159,7 @@ void verify(string fileName, string signatureName)
     long long z1 = s * v % q;
     long long z2 = (q - r) * v % q;
 
-    // Проверка
+    // проверка
     long long u =
         power(a, z1, p) *
         power(y, z2, p) % p;
