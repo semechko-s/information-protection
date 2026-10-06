@@ -1,5 +1,6 @@
-*.txt
+test.txt
 *.png
 dsa
 *.key
 *.sig
+MentalPoker/build
